@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>6G Technology Dashboard</title>
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f7fa;
+            color: #333;
+        }
+
+        /* Container */
+        .container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header Section */
+        .header {
+            background-color: #005f8b;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 36px;
+        }
+
+        /* Main Dashboard */
+        .dashboard {
+            display: flex;
+            flex: 1;
+            justify-content: space-around;
+            padding: 20px;
+        }
+
+        .card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 250px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card h2 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 18px;
+            color: #777;
+        }
+
+        /* Footer Section */
+        .footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+        }
+
+        /* Button Styling */
+        .btn {
+            background-color: #0077cc;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background-color: #005f8b;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>6G Technology Dashboard</h1>
+            <p>Monitoring the next generation of wireless technology</p>
+        </div>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard">
+            <div class="card">
+                <h2>Speed</h2>
+                <p id="speed">500 Gbps</p>
+                <button class="btn" onclick="updateSpeed()">Update</button>
+            </div>
+            <div class="card">
+                <h2>Latency</h2>
+                <p id="latency">1 ms</p>
+                <button class="btn" onclick="updateLatency()">Update</button>
+            </div>
+            <div class="card">
+                <h2>Devices Connected</h2>
+                <p id="devices">10M</p>
+                <button class="btn" onclick="updateDevices()">Update</button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>&copy; 2025 6G Technology Dashboard | All Rights Reserved</p>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript functionality to update data
+        function updateSpeed() {
+            const speed = document.getElementById("speed");
+            const newSpeed = prompt("Enter the new speed (in Gbps):", "500 Gbps");
+            if (newSpeed) {
+                speed.textContent = newSpeed;
+            }
+        }
+
+        function updateLatency() {
+            const latency = document.getElementById("latency");
+            const newLatency = prompt("Enter the new latency (in ms):", "1 ms");
+            if (newLatency) {
+                latency.textContent = newLatency;
+            }
+        }
+
+        function updateDevices() {
+            const devices = document.getElementById("devices");
+            const newDevices = prompt("Enter the new number of connected devices:", "10M");
+            if (newDevices) {
+                devices.textContent = newDevices;
+            }
+        }
+    </script>
+
+</body>
+</html>
